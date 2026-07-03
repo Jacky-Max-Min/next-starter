@@ -1,20 +1,19 @@
 "use client";
 
 import { ReactNode } from "react";
-import { PrivyProvider } from "@privy-io/react-auth";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
-import { privyConfig } from "@/lib/privy";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon } from "lucide-react";
+import { AuthProvider } from "@/hooks/use-auth";
 
 export const queryClient = new QueryClient();
 
 export default function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
-      <PrivyProvider appId={process.env.NEXT_PUBLIC_PRIVY_APP_ID!} config={privyConfig}>
+      <AuthProvider>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <TooltipProvider>
             <Toaster
@@ -38,7 +37,7 @@ export default function Providers({ children }: { children: ReactNode }) {
             {children}
           </TooltipProvider>
         </ThemeProvider>
-      </PrivyProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

@@ -1,15 +1,20 @@
 "use client";
 
 import { ReactNode } from "react";
-import { Bell, Wallet } from "lucide-react";
-import { usePrivy } from "@privy-io/react-auth";
+import { Bell } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { AppSidebar } from "@/components/app-sidebar";
+import { AuthMenu } from "@/components/auth-menu";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Button } from "@/components/ui/button";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { authenticated, login } = usePrivy();
+  const pathname = usePathname();
+
+  if (pathname === "/") {
+    return children;
+  }
 
   return (
     <SidebarProvider>
@@ -21,10 +26,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Button className="size-9 rounded-lg" size="icon" variant="outline" aria-label="Notifications">
               <Bell className="size-4" />
             </Button>
-            <Button className="rounded-lg" size="sm" variant="outline" onClick={login}>
-              <Wallet />
-              {authenticated ? "Connected" : "Connect"}
-            </Button>
+            <AuthMenu />
             <ThemeSwitcher />
           </div>
         </div>

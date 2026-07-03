@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronsLeft, Network } from "lucide-react";
+import { Code2, Database, LayoutDashboard, LogIn, Table2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,105 +15,111 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSkeleton,
   SidebarRail
 } from "@/components/ui/sidebar";
-import { VAULT_CONFIGS, useVaultsDashboard } from "@/hooks/use-vaults";
-import { VaultIcon } from "@/components/vault-icon";
 import { cn } from "@/lib/utils";
+
+const templateNavItems = [
+  {
+    title: "Demo Overview",
+    href: "/demo",
+    icon: LayoutDashboard,
+    description: "页面骨架"
+  },
+  {
+    title: "Data Table",
+    href: "/demo",
+    icon: Table2,
+    description: "列表展示"
+  },
+  {
+    title: "State Patterns",
+    href: "/demo",
+    icon: Database,
+    description: "加载 / 错误 / 空态"
+  },
+  {
+    title: "Usage Guide",
+    href: "/demo",
+    icon: Code2,
+    description: "接入约定"
+  }
+];
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const normalizedPathname = pathname.toLowerCase();
-  const { data, isLoading } = useVaultsDashboard();
-  const vaults = data?.vaults ?? [];
 
   return (
     <Sidebar collapsible="icon" className="border-r border-white/10 bg-[#020914]">
-      <SidebarHeader className="relative px-[22px] pb-7 pt-8">
+      <SidebarHeader className="px-5 pb-6 pt-7">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              className="h-7 rounded-none px-0 hover:bg-transparent"
+              className="h-auto justify-start rounded-lg px-0 py-0 hover:bg-transparent"
               size="lg"
-              tooltip="Venzo Admin"
+              tooltip="Venzo Template"
             >
-              <Link href="/">
+              <Link href="/demo" className="flex items-center gap-3">
                 <Image alt="Venzo" height={22} src="/logo.webp" width={118} style={{ height: "auto", width: "118px" }} />
-                <span className="sr-only">Venzo Admin</span>
+                <span className="sr-only">Venzo Template</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <ChevronsLeft className="absolute right-[22px] top-9 size-5 text-white/75" />
       </SidebarHeader>
 
-      <SidebarContent className="gap-0 px-[18px]">
+      <SidebarContent className="px-4">
         <SidebarGroup className="px-0">
-          <SidebarGroupLabel className="mb-4 h-auto px-1 text-[13px] font-medium uppercase tracking-normal text-white/72">
-            Vaults
+          <SidebarGroupLabel className="mb-3 h-auto px-2 text-[12px] font-medium uppercase tracking-[0.14em] text-white/55">
+            Template
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="gap-2">
-              {isLoading ? (
-                <>
-                  <SidebarMenuSkeleton className="h-[150px] rounded-[10px] border border-white/8 bg-white/[0.025]" showIcon />
-                  <SidebarMenuSkeleton className="h-[150px] rounded-[10px] border border-white/8 bg-white/[0.025]" showIcon />
-                  <SidebarMenuSkeleton className="h-[150px] rounded-[10px] border border-white/8 bg-white/[0.025]" showIcon />
-                </>
-              ) : (
-                vaults.map((vault, index) => {
-                  const isActive =
-                    normalizedPathname === `/vaults/${vault.address.toLowerCase()}` || (pathname === "/" && index === 0);
+              {templateNavItems.map((item) => {
+                const isActive = pathname === item.href;
 
-                  return (
-                  <SidebarMenuItem key={vault.id}>
+                return (
+                  <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton
                       asChild
-                      className={cn(
-                        "relative h-20 items-stretch rounded-[10px] border border-white/8 bg-[#07111f]/70 px-3 py-3 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] transition-colors hover:bg-[#0a1729] [&_svg]:size-[30px]",
-                        "data-active:border-[#147cff] data-active:bg-[linear-gradient(145deg,rgba(19,124,255,0.18),rgba(10,19,34,0.9)_45%,rgba(10,19,34,0.74))] data-active:text-white data-active:shadow-[inset_2px_0_0_#147cff]"
-                      )}
                       isActive={isActive}
-                      tooltip={vault.name}
+                      tooltip={item.title}
+                      className={cn(
+                        "h-14 rounded-xl border border-white/8 bg-white/[0.035] px-3 text-white transition-colors hover:bg-white/[0.07] hover:text-white",
+                        "data-active:border-[#147cff]/70 data-active:bg-[linear-gradient(145deg,rgba(20,124,255,0.22),rgba(7,17,31,0.95))] data-active:text-white data-active:shadow-[inset_2px_0_0_#147cff]"
+                      )}
                     >
-                      <Link href={`/vaults/${vault.address}`}>
-                        <div className="flex min-h-full min-w-0 flex-1 flex-col items-start">
-                          <VaultIcon
-                            symbol={vault.symbol}
-                            name={vault.name}
-                            className="mb-3 text-[#b99a69]"
-                          />
-                          <span className="line-clamp-1 max-w-full text-sm font-semibold leading-[20px] text-white">
-                            {vault.name}
-                          </span>
-                          {/*<VaultSymbolTag symbol={vault.symbol} className="mt-auto" />*/}
-                        </div>
-                        {isActive ? (
-                          <span className="absolute right-[17px] top-[18px] size-4 rounded-full bg-[#147cff] shadow-[0_0_16px_rgba(20,124,255,0.85)]" />
-                        ) : null}
+                      <Link href={item.href} className="flex min-w-0 items-center gap-3">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.055] text-white/82">
+                          <item.icon className="size-4" />
+                        </span>
+                        <span className="min-w-0 group-data-[collapsible=icon]:hidden">
+                          <span className="block truncate text-sm font-semibold leading-5">{item.title}</span>
+                          <span className="block truncate text-xs text-white/45">{item.description}</span>
+                        </span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                  );
-                })
-              )}
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="px-[22px] pb-[46px] pt-5">
-        <SidebarMenu className="gap-3 rounded-[10px] border border-white/10 bg-[#050d19]/85 px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-          <SidebarMenuItem className="flex h-6 items-center gap-3 text-[15px] font-semibold text-white">
-            <span className="size-2.5 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.9)]" />
-            <span>Connected</span>
-          </SidebarMenuItem>
+      <SidebarFooter className="px-4 pb-5 pt-4">
+        <SidebarMenu className="rounded-xl border border-white/10 bg-[#050d19]/85 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
           <SidebarMenuItem>
-            <SidebarMenuButton className="h-6 rounded-none px-0 text-[15px] text-white hover:bg-transparent hover:text-white" tooltip="Configured chains">
-              <Network className="size-4 text-white/80" />
-              <span>{new Set(VAULT_CONFIGS.map((vault) => vault.chain.id)).size} chains</span>
+            <SidebarMenuButton
+              asChild
+              className="h-10 justify-start rounded-lg px-2 text-white hover:bg-white/[0.06] hover:text-white"
+              tooltip="Back to login"
+            >
+              <Link href="/" className="flex items-center gap-3">
+                <LogIn className="size-4 text-white/75" />
+                <span className="text-sm font-medium">Login</span>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

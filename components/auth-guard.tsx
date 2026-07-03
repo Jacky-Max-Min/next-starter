@@ -1,6 +1,5 @@
 "use client";
 
-import { usePrivy } from "@privy-io/react-auth";
 import {
   cloneElement,
   isValidElement,
@@ -9,6 +8,7 @@ import {
   type ReactNode
 } from "react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 
 type GuardedChildProps = {
@@ -24,20 +24,20 @@ type AuthGuardProps = {
 };
 
 export function AuthGuard({ children, buttonClassName }: AuthGuardProps) {
-  const { authenticated, login, ready } = usePrivy();
+  const { authenticated, ready } = useAuth();
 
   if (!ready) {
     return (
       <Button className={cn("w-full", buttonClassName)} disabled type="button">
-        Connect Wallet
+        Checking session
       </Button>
     );
   }
 
   if (!authenticated) {
     return (
-      <Button className={cn("w-full", buttonClassName)} type="button" onClick={login}>
-        Connect Wallet
+      <Button className={cn("w-full", buttonClassName)} disabled type="button">
+        Sign in required
       </Button>
     );
   }

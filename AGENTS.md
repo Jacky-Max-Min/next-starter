@@ -4,7 +4,7 @@ Guidance for AI agents working in this repository.
 
 ## Project Overview
 
-- This is a Next.js 16 app using the App Router, React 19, TypeScript, Tailwind CSS 4, Bun, Apollo Client, TanStack Table, Privy auth, and GraphQL Codegen.
+- This is a Next.js 16 app using the App Router, React 19, TypeScript, Tailwind CSS 4, Bun, Apollo Client, TanStack Table, account/password auth, and GraphQL Codegen.
 - Main application code lives in `app/`, reusable UI in `components/`, hooks in `hooks/`, API and GraphQL clients in `lib/`, and configuration in `config/`.
 - Generated GraphQL files live in `graphql/generated/`. Do not hand-edit generated files; update queries or codegen config and run codegen instead.
 
